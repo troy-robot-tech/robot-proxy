@@ -1,0 +1,32 @@
+# .github/pr-labeler.yml
+# The bot always updates the labels, add/remove as necessary [default: false]
+alwaysReplace: true
+# Treats the text and labels as case-sensitive [default: true]
+caseSensitive: true
+# Array of labels to be applied to the PR [default: []]
+customLabels:
+  # Finds the `text` within the PR title and body and applies the `label`
+  - text: '/kind feature'
+    label: 'feature'
+  - text: '/kind api'
+    label: 'api change'
+  - text: '/kind bugfix'
+    label: 'bugfix'
+  - text: '/kind test'
+    label: 'test'
+  - text: '/kind build'
+    label: 'build'
+  - text: '/kind doc'
+    label: 'documentation'
+  - text: '/kind optimization'
+    label: 'perf optimization'
+  - text: '/kind refactoring'
+    label: 'refactoring'
+  - text: '/kind style'
+    label: 'style'
+# Search the body of the PR for the `text` [default: true]
+searchBody: true
+# Search the title of the PR for the `text` [default: true]
+searchTitle: false
+# Search for whole words only [default: false]
+wholeWords: true

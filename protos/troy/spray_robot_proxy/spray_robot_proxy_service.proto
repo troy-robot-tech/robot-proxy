@@ -1,0 +1,220 @@
+syntax = "proto3";
+
+package troy.spray_robot_proxy;
+
+service CarSprayRobotProxyService {
+  rpc ConnectRobot(ConnectRobotRequest) returns (ResultResponse);
+  rpc DisconnectRobot(DisconnectRobotRequest) returns (ResultResponse);
+  rpc GetConnectionState(RobotNameRequest) returns (ResultResponse);
+  rpc ClearError(RobotNameRequest) returns (ResultResponse);
+  rpc SetServoState(SetServoStateRequest) returns (ResultResponse);
+  rpc GetServoState(RobotNameRequest) returns (IntValueResponse);
+  rpc GetCurrentPosition(GetCurrentPositionRequest) returns (DoubleListResponse);
+  rpc GetCurrentExtraPosition(RobotNameRequest) returns (DoubleListResponse);
+  rpc SetServoPowerOn(RobotNameRequest) returns (ResultResponse);
+  rpc SetServoPowerOff(RobotNameRequest) returns (ResultResponse);
+  rpc GetRobotRunningState(RobotNameRequest) returns (IntValueResponse);
+  rpc SetSpeed(SetSpeedRequest) returns (ResultResponse);
+  rpc GetSpeed(RobotNameRequest) returns (IntValueResponse);
+  rpc SetCurrentCoord(SetCurrentCoordRequest) returns (ResultResponse);
+  rpc GetCurrentCoord(RobotNameRequest) returns (IntValueResponse);
+  rpc SetCurrentMode(SetCurrentModeRequest) returns (ResultResponse);
+  rpc GetCurrentMode(RobotNameRequest) returns (IntValueResponse);
+  rpc SetGlobalVariant(SetGlobalVariantRequest) returns (ResultResponse);
+  rpc GetGlobalVariant(GetGlobalVariantRequest) returns (DoubleValueResponse);
+  rpc RobotMoveJ(MoveRequest) returns (ResultResponse);
+  rpc RobotMoveL(MoveRequest) returns (ResultResponse);
+  rpc QueueMotionSetStatus(QueueMotionSetStatusRequest) returns (ResultResponse);
+  rpc QueueMotionGetStatus(RobotNameRequest) returns (IntValueResponse);
+  rpc QueueMotionPushBackMoveJExtra(QueueMotionMoveExtraRequest) returns (ResultResponse);
+  rpc QueueMotionPushBackMoveLExtra(QueueMotionMoveExtraRequest) returns (ResultResponse);
+  rpc QueueMotionSendToController(QueueMotionSendRequest) returns (ResultResponse);
+  rpc QueueMotionStop(RobotNameRequest) returns (ResultResponse);
+  rpc RobotStartJogging(RobotStartJoggingRequest) returns (ResultResponse);
+  rpc RobotStopJogging(RobotStopJoggingRequest) returns (ResultResponse);
+  rpc SetDigitalOutput(SetIoRequest) returns (ResultResponse);
+  rpc GetDigitalOutput(RobotNameRequest) returns (IntListResponse);
+  rpc GetDigitalInput(RobotNameRequest) returns (IntListResponse);
+  rpc GetAnalogInput(RobotNameRequest) returns (DoubleListResponse);
+  rpc SetAnalogOutput(SetAnalogOutputRequest) returns (ResultResponse);
+  rpc RobotExtraMoveJ(MoveRequest) returns (ResultResponse);
+  rpc RobotExtraMoveL(MoveRequest) returns (ResultResponse);
+  rpc SetToolHandNumber(SetToolHandNumberRequest) returns (ResultResponse);
+  rpc GetToolHandNumber(RobotNameRequest) returns (IntValueResponse);
+  rpc SetToolHandParam(SetToolHandParamRequest) returns (ResultResponse);
+  rpc GetToolHandParam(GetToolHandParamRequest) returns (DoubleListResponse);
+  rpc UploadJob(JobFileRequest) returns (ResultResponse);
+  rpc JobSyncJobFile(EmptyRequest) returns (ResultResponse);
+  rpc OpenJob(JobNameRequest) returns (ResultResponse);
+  rpc SetJobRunTimes(SetJobRunTimesRequest) returns (ResultResponse);
+  rpc RunJob(JobNameRequest) returns (ResultResponse);
+  rpc StopJob(RobotNameRequest) returns (ResultResponse);
+  rpc JobGetCurrentLine(RobotNameRequest) returns (IntValueResponse);
+  rpc JobDelete(JobNameRequest) returns (ResultResponse);
+  rpc GetCurrentLineSpeedAndJointSpeed(RobotNameRequest) returns (LineSpeedAndJointSpeedResponse);
+  rpc SetReceiveErrorOrWarningMessageCallback(RobotNameRequest) returns (ResultResponse);
+}
+
+message EmptyRequest {}
+
+message RobotNameRequest {
+  string robot_name = 1;
+}
+
+message ConnectRobotRequest {
+  string ip = 1;
+  string port = 2;
+  string robot_name = 3;
+}
+
+message DisconnectRobotRequest {
+  string robot_name = 1;
+  bool requires_reset = 2;
+}
+
+message SetServoStateRequest {
+  int32 state = 1;
+  string robot_name = 2;
+}
+
+message GetCurrentPositionRequest {
+  int32 coord = 1;
+  string robot_name = 2;
+}
+
+message SetSpeedRequest {
+  int32 speed = 1;
+  string robot_name = 2;
+}
+
+message SetCurrentCoordRequest {
+  int32 coord = 1;
+  string robot_name = 2;
+}
+
+message SetCurrentModeRequest {
+  int32 mode = 1;
+  string robot_name = 2;
+}
+
+message SetGlobalVariantRequest {
+  string var_name = 1;
+  double var_value = 2;
+  string robot_name = 3;
+}
+
+message GetGlobalVariantRequest {
+  string var_name = 1;
+  string robot_name = 2;
+}
+
+message MoveRequest {
+  repeated double pos = 1;
+  int32 vel = 2;
+  int32 coord = 3;
+  int32 acc = 4;
+  int32 dec = 5;
+  string robot_name = 6;
+}
+
+message QueueMotionSetStatusRequest {
+  int32 status = 1;
+  string robot_name = 2;
+}
+
+message QueueMotionMoveExtraRequest {
+  repeated double pos = 1;
+  int32 coord = 2;
+  double vel = 3;
+  double acc = 4;
+  double dec = 5;
+  int32 pl = 6;
+  int32 tool_num = 7;
+  int32 user_num = 8;
+  string robot_name = 9;
+}
+
+message QueueMotionSendRequest {
+  int32 size = 1;
+  string robot_name = 2;
+}
+
+message RobotStartJoggingRequest {
+  int32 axis = 1;
+  bool direction = 2;
+  string robot_name = 3;
+}
+
+message RobotStopJoggingRequest {
+  int32 axis = 1;
+  string robot_name = 2;
+}
+
+message SetIoRequest {
+  int32 port = 1;
+  int32 value = 2;
+  string robot_name = 3;
+}
+
+message SetAnalogOutputRequest {
+  int32 port = 1;
+  double value = 2;
+  string robot_name = 3;
+}
+
+message SetToolHandNumberRequest {
+  int32 tool_num = 1;
+  string robot_name = 2;
+}
+
+message SetToolHandParamRequest {
+  int32 tool_num = 1;
+  repeated double tool_param = 2;
+  string robot_name = 3;
+}
+
+message GetToolHandParamRequest {
+  int32 tool_num = 1;
+  string robot_name = 2;
+}
+
+message JobFileRequest {
+  string file_path = 1;
+  string robot_name = 2;
+}
+
+message JobNameRequest {
+  string job_name = 1;
+  string robot_name = 2;
+}
+
+message SetJobRunTimesRequest {
+  int32 times = 1;
+  string robot_name = 2;
+}
+
+message ResultResponse {
+  int32 result = 1;
+}
+
+message IntValueResponse {
+  int32 value = 1;
+}
+
+message DoubleValueResponse {
+  double value = 1;
+}
+
+message IntListResponse {
+  repeated int32 values = 1;
+}
+
+message DoubleListResponse {
+  repeated double values = 1;
+}
+
+message LineSpeedAndJointSpeedResponse {
+  double line_speed = 1;
+  repeated double joint_speed = 2;
+  repeated double joint_speed_sync = 3;
+}

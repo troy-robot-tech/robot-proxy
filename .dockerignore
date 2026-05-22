@@ -1,0 +1,9 @@
+.git/
+.gitignore
+.dockerignore
+.idea/
+.github/
+venv/
+*/node_modules
+infrastructure/sdk/percipio_sdk/pcammls.py
+infrastructure/sdk/percipio_sdk/tycam.dll

@@ -1,0 +1,8 @@
+behave
+dependency-injector[yaml]
+flake8
+grpcio-tools
+numpy<2
+pre-commit
+protobuf
+troy-common[rest,rpc,database,file] @ git+ssh://git@github.com/troy-robot-tech/troy-common-py.git@v1.3.69

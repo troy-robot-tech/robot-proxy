@@ -1,0 +1,20 @@
+# https://coverage.readthedocs.io/en/latest/config.html
+[run]
+source = .
+branch = True
+omit =
+    # virtual environment
+    venv/*
+    # unit tests
+    tests/*
+    # rest adapters
+    infrastructure/adapters/rest/endpoints/*
+    # memory adapters
+    infrastructure/adapters/memory/*
+    # socketio namespaces
+    infrastructure/adapters/socketio/namespaces/*
+    # sdk
+    infrastructure/sdk/*
+
+[report]
+show_missing = False
