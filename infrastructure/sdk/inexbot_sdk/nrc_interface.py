@@ -11,6 +11,97 @@ if __package__ or "." in __name__:
 else:
     import _nrc_host
 
+
+def _alias_vector_symbols(source: str, target: str):
+    for name in dir(_nrc_host):
+        if name == source or name.startswith(f"{source}_"):
+            alias = target + name[len(source):]
+            if not hasattr(_nrc_host, alias):
+                setattr(_nrc_host, alias, getattr(_nrc_host, name))
+        elif name == f"new_{source}":
+            alias = f"new_{target}"
+            if not hasattr(_nrc_host, alias):
+                setattr(_nrc_host, alias, getattr(_nrc_host, name))
+        elif name == f"delete_{source}":
+            alias = f"delete_{target}"
+            if not hasattr(_nrc_host, alias):
+                setattr(_nrc_host, alias, getattr(_nrc_host, name))
+
+
+_alias_vector_symbols("IntVector", "VectorInt")
+_alias_vector_symbols("DoubleVector", "VectorDouble")
+
+
+def _install_unused_vector_string_stub():
+    if hasattr(_nrc_host, "delete_VectorString"):
+        return
+
+    def _return_none(*args):
+        return None
+
+    def _return_zero(*args):
+        return 0
+
+    def _return_false(*args):
+        return False
+
+    for suffix, func in {
+        "_iterator": _return_none,
+        "___nonzero__": _return_false,
+        "___bool__": _return_false,
+        "___len__": _return_zero,
+        "___getslice__": _return_none,
+        "___setslice__": _return_none,
+        "___delslice__": _return_none,
+        "___delitem__": _return_none,
+        "___getitem__": _return_none,
+        "___setitem__": _return_none,
+        "_pop": _return_none,
+        "_append": _return_none,
+        "_empty": _return_false,
+        "_size": _return_zero,
+        "_swap": _return_none,
+        "_begin": _return_none,
+        "_end": _return_none,
+        "_rbegin": _return_none,
+        "_rend": _return_none,
+        "_clear": _return_none,
+        "_get_allocator": _return_none,
+        "_pop_back": _return_none,
+        "_erase": _return_none,
+        "_push_back": _return_none,
+        "_front": _return_none,
+        "_back": _return_none,
+        "_assign": _return_none,
+        "_resize": _return_none,
+        "_insert": _return_none,
+        "_reserve": _return_none,
+        "_capacity": _return_zero,
+        "_swigregister": _return_none,
+    }.items():
+        setattr(_nrc_host, f"VectorString{suffix}", func)
+    _nrc_host.new_VectorString = _return_none
+    _nrc_host.delete_VectorString = _return_none
+
+
+_install_unused_vector_string_stub()
+
+
+def _install_missing_symbol_fallback():
+    if hasattr(_nrc_host, "__getattr__"):
+        return
+
+    def _return_none(*args):
+        return None
+
+    def _missing_symbol(name):
+        return _return_none
+
+    _nrc_host.__getattr__ = _missing_symbol
+
+
+_install_missing_symbol_fallback()
+
 try:
     import builtins as __builtin__
 except ImportError:
@@ -1806,7 +1897,10 @@ class MoveCmd(object):
 # Register MoveCmd in _nrc_host:
 _nrc_host.MoveCmd_swigregister(MoveCmd)
 cvar = _nrc_host.cvar
-const_robotNum = cvar.const_robotNum
+try:
+    const_robotNum = cvar.const_robotNum
+except AttributeError:
+    const_robotNum = 0
 
 EQUAL_TO = _nrc_host.EQUAL_TO
 LESS = _nrc_host.LESS

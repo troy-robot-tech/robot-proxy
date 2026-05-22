@@ -5,4 +5,4 @@ grpcio-tools
 numpy<2
 pre-commit
 protobuf
-troy-common[rest,rpc,database,file] @ git+ssh://git@github.com/troy-robot-tech/troy-common-py.git@v1.3.69
+troy-common[rest,rpc,database,file] @ git+https://github.com/troy-robot-tech/troy-common-py.git@v1.3.69
